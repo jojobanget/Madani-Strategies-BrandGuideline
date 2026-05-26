@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Font families</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 22px 26px; gap: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fc { background: var(--bg-surface); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-card); }
+  .name-dm { font-family: 'DM Sans', sans-serif; font-size: 36px; font-weight: 600; color: var(--magies-navy); letter-spacing: -0.02em; line-height: 1; }
+  .name-inter { font-family: 'Inter', sans-serif; font-size: 36px; font-weight: 400; color: var(--magies-navy); letter-spacing: -0.01em; line-height: 1; }
+  .role { font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--magies-forest); margin-bottom: 6px; }
+  .desc { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--fg-muted); line-height: 1.55; margin-top: 10px; }
+  .glyphs { margin-top: 12px; font-size: 18px; color: var(--magies-slate); letter-spacing: 0.04em; }
+</style></head>
+<body>
+  <div class="eyebrow">Two-family system · DM Sans + Inter</div>
+  <div class="grid">
+    <div class="fc">
+      <div class="role">Headings · UI</div>
+      <div class="name-dm">DM Sans</div>
+      <div class="desc">Display, headings, overlines, buttons, tags, chart labels. SemiBold 600 is the canonical heading weight.</div>
+      <div class="glyphs" style="font-family:'DM Sans',sans-serif;">Aa Bb Cc 0123 — ., :</div>
+    </div>
+    <div class="fc">
+      <div class="role">Body · Caption</div>
+      <div class="name-inter">Inter</div>
+      <div class="desc">Running prose, lead paragraphs, captions, footnotes, table data. Regular 400 for body, Light 300 for lead.</div>
+      <div class="glyphs" style="font-family:'Inter',sans-serif;">Aa Bb Cc 0123 — ., :</div>
+    </div>
+  </div>
+</body></html>

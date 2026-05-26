@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Form inputs</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 22px 26px; gap: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .label { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--magies-navy); }
+  input, select, textarea {
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400;
+    padding: 10px 12px; border-radius: 7px;
+    border: 1px solid #d4dad6; background: #fff; color: var(--magies-ink);
+    transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--magies-ocean);
+    box-shadow: 0 0 0 3px rgba(72,141,174,0.15);
+  }
+  .hint { font-family: 'Inter', sans-serif; font-size: 10px; color: var(--fg-faint); }
+  .check { display: flex; align-items: center; gap: 10px; font-family: 'Inter', sans-serif; font-size: 12px; color: var(--magies-ink); }
+  .check input { width: 16px; height: 16px; accent-color: var(--magies-forest); }
+</style></head>
+<body>
+  <div class="eyebrow">Form inputs</div>
+  <div class="grid">
+    <div class="field">
+      <label class="label">Organisation</label>
+      <input type="text" value="Madani Strategies" />
+      <span class="hint">Used on letterheads and email signatures.</span>
+    </div>
+    <div class="field">
+      <label class="label">Sector</label>
+      <select><option>Forestry</option><option>Mining</option><option>Palm Oil</option></select>
+    </div>
+  </div>
+  <div class="field">
+    <label class="label">Concession area (ha)</label>
+    <input type="text" placeholder="Enter hectares under review" />
+  </div>
+  <div style="display:flex; gap:18px; margin-top:4px;">
+    <label class="check"><input type="checkbox" checked /> FPIC documented</label>
+    <label class="check"><input type="checkbox" /> Independent audit complete</label>
+  </div>
+</body></html>

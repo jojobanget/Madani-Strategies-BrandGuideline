@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Spacing scale</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 18px 22px; gap: 8px; justify-content: flex-start; }
+  .stack { background: var(--bg-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 18px 22px; }
+  .row { display: grid; grid-template-columns: 80px 1fr 80px; align-items: center; padding: 5px 0; gap: 12px; }
+  .token { font-family: 'DM Sans', sans-serif; font-size: 10.5px; font-weight: 600; color: var(--magies-navy); }
+  .bar { background: linear-gradient(90deg, #488DAE, #70B49A); height: 14px; border-radius: 3px; }
+  .val { font-family: 'Inter', sans-serif; font-size: 10px; color: var(--fg-faint); text-align: right; }
+</style></head>
+<body>
+  <div class="eyebrow">Spacing scale · 4-pt rhythm</div>
+  <div class="stack">
+    <div class="row"><div class="token">--sp-1</div><div class="bar" style="width:4px;"></div><div class="val">4px</div></div>
+    <div class="row"><div class="token">--sp-2</div><div class="bar" style="width:8px;"></div><div class="val">8px</div></div>
+    <div class="row"><div class="token">--sp-3</div><div class="bar" style="width:12px;"></div><div class="val">12px</div></div>
+    <div class="row"><div class="token">--sp-4</div><div class="bar" style="width:16px;"></div><div class="val">16px</div></div>
+    <div class="row"><div class="token">--sp-5</div><div class="bar" style="width:20px;"></div><div class="val">20px</div></div>
+    <div class="row"><div class="token">--sp-6</div><div class="bar" style="width:24px;"></div><div class="val">24px</div></div>
+    <div class="row"><div class="token">--sp-7</div><div class="bar" style="width:32px;"></div><div class="val">32px</div></div>
+    <div class="row"><div class="token">--sp-8</div><div class="bar" style="width:40px;"></div><div class="val">40px</div></div>
+    <div class="row"><div class="token">--sp-9</div><div class="bar" style="width:48px;"></div><div class="val">48px</div></div>
+    <div class="row"><div class="token">--sp-10</div><div class="bar" style="width:64px;"></div><div class="val">64px</div></div>
+  </div>
+</body></html>

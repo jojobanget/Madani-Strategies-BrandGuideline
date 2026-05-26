@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Signature gradient</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 18px 20px; gap: 12px; justify-content: flex-start; }
+  .grad-strip {
+    height: 64px; border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #072245 0%, #488DAE 55%, #70B49A 100%);
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+  }
+  .grad-strip::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 75% -10%, rgba(112,180,154,0.5), transparent 50%);
+  }
+  .stops {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 2px;
+  }
+  .stop {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .stop-chip { width: 22px; height: 22px; border-radius: var(--radius-xs); flex-shrink: 0; }
+  .stop-meta { font-family: var(--font-body); font-size: 10px; color: var(--fg-muted); line-height: 1.4; }
+  .stop-meta strong { display: block; font-family: var(--font-ui); font-size: 10.5px; font-weight: 600; color: var(--magies-navy); margin-bottom: 1px; letter-spacing: 0.02em; }
+  .caption { font-family: var(--font-body); font-size: 10.5px; color: var(--fg-muted); line-height: 1.55; }
+  .caption strong { color: var(--magies-navy); font-weight: 600; }
+</style></head>
+<body>
+  <div class="eyebrow">Signature gradient · 135° navy → ocean → teal</div>
+  <div class="grad-strip"></div>
+  <div class="stops">
+    <div class="stop"><div class="stop-chip" style="background:#072245;"></div><div class="stop-meta"><strong>0%</strong>#072245 Navy</div></div>
+    <div class="stop"><div class="stop-chip" style="background:#488DAE;"></div><div class="stop-meta"><strong>55%</strong>#488DAE Ocean</div></div>
+    <div class="stop"><div class="stop-chip" style="background:#70B49A;"></div><div class="stop-meta"><strong>100%</strong>#70B49A Forest</div></div>
+  </div>
+  <div class="caption"><strong>Where to use:</strong> cover slides, section dividers, hero document headers. The 135° angle and these exact stops echo the globe gradient in the logo — reuse them, don't substitute.</div>
+</body></html>

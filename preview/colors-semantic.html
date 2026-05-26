@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Semantic colors</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 18px 20px; gap: 10px; justify-content: flex-start; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .pill {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+  .label { font-family: var(--font-ui); font-size: 11.5px; font-weight: 600; color: var(--magies-navy); }
+  .hex { font-family: var(--font-body); font-size: 9.5px; color: var(--fg-faint); margin-top: 1px; }
+  .anno {
+    margin-top: 4px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .anno.ok { background: #F0FDF4; color: #166534; }
+  .anno.warn { background: #FEF3C7; color: #92400E; }
+  .anno.bad { background: #FEF2F2; color: #991B1B; }
+</style></head>
+<body>
+  <div class="eyebrow">Semantic colors · status & emphasis</div>
+  <div class="grid">
+    <div>
+      <div class="pill"><span class="dot" style="background:#059669;"></span><div><div class="label">Success</div><div class="hex">#059669 · bg #F0FDF4</div></div></div>
+      <div class="anno ok">✓ Approved recommendation</div>
+    </div>
+    <div>
+      <div class="pill"><span class="dot" style="background:#92400E;"></span><div><div class="label">Warning</div><div class="hex">#92400E · bg #FEF3C7</div></div></div>
+      <div class="anno warn">Conditional — use sparingly</div>
+    </div>
+    <div>
+      <div class="pill"><span class="dot" style="background:#DC2626;"></span><div><div class="label">Danger</div><div class="hex">#DC2626 · bg #FEF2F2</div></div></div>
+      <div class="anno bad">✗ Prohibited language pattern</div>
+    </div>
+  </div>
+</body></html>

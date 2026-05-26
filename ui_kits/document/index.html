@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MaGies — Document Templates</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--magies-page-warm);
+    font-family: var(--font-body);
+    color: var(--magies-ink);
+    padding: 48px 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============================================================
+     A4 sheet (proportional, fits typical web preview)
+     A4: 210 × 297 mm — we render at 800px wide for screen
+     ============================================================ */
+  .sheet {
+    width: 800px;
+    margin: 0 auto 48px;
+    background: #fff;
+    box-shadow: var(--shadow-sheet);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .sheet.a4 { min-height: 1131px; }       /* 800 × √2 ≈ 1131 */
+
+  /* ---------- HEADER BAR ---------- */
+  .doc-header {
+    background: var(--magies-navy);
+    color: #fff;
+    padding: 22px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .doc-header .htag {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--magies-forest);
+  }
+  .doc-header img { height: 44px; }
+
+  /* ---------- COVER PAGE (sheet #1) ---------- */
+  .cover {
+    padding: 88px 56px 48px;
+    position: relative;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -160px;
+    width: 540px;
+    height: 540px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #70B49A 0%, #488DAE 40%, #072245 75%);
+    opacity: 0.10;
+    pointer-events: none;
+  }
+  .cover .overline {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--magies-forest);
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--magies-navy);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    max-width: 600px;
+  }
+  .cover .subtitle {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--magies-ocean);
+    margin-bottom: 56px;
+    letter-spacing: 0.02em;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 28px 0;
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+    margin-top: 80px;
+  }
+  .cover-meta .item .k {
+    font-family: var(--font-ui);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--magies-slate);
+    margin-bottom: 6px;
+  }
+  .cover-meta .item .v {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--magies-navy);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .cover-abstract {
+    margin-top: 32px;
+    padding-left: 18px;
+    border-left: 3px solid var(--magies-forest);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-style: italic;
+    color: #2a3a32;
+    line-height: 1.75;
+    max-width: 600px;
+  }
+
+  /* ---------- META BAR (page #2+) ---------- */
+  .meta-bar {
+    background: var(--magies-mist);
+    padding: 10px 56px;
+    display: flex;
+    gap: 28px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--magies-teal);
+  }
+  .meta-bar strong {
+    font-weight: 600;
+    color: var(--magies-navy);
+    margin-right: 4px;
+  }
+
+  /* ---------- BODY (two-column with sidebar) ---------- */
+  .doc-body {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 40px;
+    padding: 40px 56px 24px;
+  }
+  .main h2 {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--magies-navy);
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .main h3 {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--magies-ocean);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 18px 0 8px;
+  }
+  .main p {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: #2a2a2a;
+    line-height: 1.8;
+    margin: 0 0 14px;
+  }
+  .main p.lead {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 300;
+    color: #444;
+    line-height: 1.85;
+    margin-bottom: 18px;
+  }
+  .main p em { color: var(--magies-navy); font-style: normal; font-weight: 500; }
+  .main .callout {
+    background: var(--magies-mist);
+    border-left: 3px solid var(--magies-forest);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.7;
+    color: #2a3a32;
+    font-style: italic;
+  }
+  .main ol.findings-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+    counter-reset: f;
+  }
+  .main ol.findings-list li {
+    counter-increment: f;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .main ol.findings-list li:last-child { border-bottom: none; }
+  .main ol.findings-list li::before {
+    content: counter(f, decimal-leading-zero);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--magies-forest);
+    line-height: 1;
+  }
+  .main ol.findings-list .ft {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--magies-navy);
+    margin-bottom: 4px;
+  }
+  .main ol.findings-list .fb {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--fg-muted);
+    line-height: 1.6;
+  }
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar {
+    border-left: 1px solid var(--border-soft);
+    padding-left: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .sb-block .sb-tag {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--magies-forest);
+    margin-bottom: 10px;
+  }
+  .sb-stat {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--magies-navy);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .sb-stat-label {
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--fg-muted);
+    line-height: 1.5;
+  }
+  .sb-block p {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--fg-muted);
+    line-height: 1.65;
+    margin: 0;
+  }
+  .sb-block .ref-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .sb-block .ref-list li {
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    color: var(--fg-muted);
+    line-height: 1.55;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .sb-block .ref-list li:last-child { border-bottom: none; }
+  .sb-block .ref-list .src {
+    color: var(--magies-navy);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* ---------- DATA TABLE ---------- */
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 8px;
+    font-family: var(--font-body);
+    font-size: 11.5px;
+  }
+  .table thead th {
+    background: var(--magies-mist);
+    color: var(--magies-navy);
+    font-family: var(--font-ui);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 9px 12px;
+  }
+  .table tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--magies-ink);
+  }
+  .table tbody td.num {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--magies-navy);
+    text-align: right;
+  }
+  .table tbody tr:hover { background: rgba(238,244,242,0.5); }
+  .caption {
+    font-family: var(--font-body);
+    font-size: 10px;
+    color: var(--fg-faint);
+    margin-top: 4px;
+  }
+  .caption strong { color: var(--magies-navy); font-weight: 600; }
+
+  /* ---------- FOOTER BAR ---------- */
+  .doc-footer {
+    background: var(--magies-mist);
+    padding: 10px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-body);
+    font-size: 10px;
+    color: var(--fg-muted);
+  }
+  .doc-footer .pg {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--magies-ocean);
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Kit-only label between sheets ---------- */
+  .kit-tag {
+    width: 800px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--magies-slate);
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+  }
+  .kit-tag .rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border-strong);
+  }
+</style>
+</head>
+<body>
+
+<!-- ──────────────────────────────────────────────────────────
+     SHEET 1 — COVER PAGE
+     ────────────────────────────────────────────────────────── -->
+<div class="kit-tag"><div class="rule"></div><span>Cover · Page 01</span><div class="rule"></div></div>
+<div class="sheet a4" data-screen-label="01 Cover page">
+  <div class="doc-header">
+    <span class="htag">Strategic Brief · October 2025</span>
+    <img src="../../assets/logo-hybrid.png" alt="MaGies">
+  </div>
+  <div class="cover">
+    <div class="overline">Indonesia · Forestry · Compliance</div>
+    <h1>Corporate Nature Strategy: A Legal Framework for Indonesia</h1>
+    <div class="subtitle">Connecting Growth to Community Impact</div>
+
+    <div class="cover-abstract">
+      Three compliance gaps in Indonesia's forestry regime expose corporations to legal and reputational risk. This brief identifies each gap, maps its legal basis under Law No. 32/2009, and recommends the minimum steps to close it before the Q2 2026 concession renewal cycle.
+    </div>
+
+    <div class="cover-meta">
+      <div class="item">
+        <div class="k">Prepared for</div>
+        <div class="v">Confidential — Board of Directors</div>
+      </div>
+      <div class="item">
+        <div class="k">Engagement</div>
+        <div class="v">MGS-2025-Q4-FRY-08</div>
+      </div>
+      <div class="item">
+        <div class="k">Lead author</div>
+        <div class="v">Madani Strategies · Jakarta</div>
+      </div>
+    </div>
+  </div>
+  <div class="doc-footer">
+    <span>Madani Strategies · Confidential</span>
+    <span class="pg">01</span>
+  </div>
+</div>
+
+<!-- ──────────────────────────────────────────────────────────
+     SHEET 2 — INTERIOR (two-column with sidebar)
+     ────────────────────────────────────────────────────────── -->
+<div class="kit-tag"><div class="rule"></div><span>Interior · two-column with sidebar</span><div class="rule"></div></div>
+<div class="sheet a4" data-screen-label="02 Interior page">
+  <div class="doc-header">
+    <span class="htag">Section 2 · Findings</span>
+    <img src="../../assets/logo-hybrid.png" alt="MaGies">
+  </div>
+  <div class="meta-bar">
+    <span><strong>Brief</strong>MGS-2025-Q4-FRY-08</span>
+    <span><strong>Section</strong>2 of 5 — Findings</span>
+    <span><strong>Status</strong>For Board review</span>
+  </div>
+  <div class="doc-body">
+    <div class="main">
+      <h2>The regulatory baseline has shifted.</h2>
+      <p class="lead">The 2021 amendment to <em>Law No. 32/2009</em> tightened reporting obligations for concession holders. Companies must now submit a Free, Prior and Informed Consent (FPIC) record alongside the annual environmental compliance report — a requirement the previous draft made optional.</p>
+      <p>Concession holders whose internal compliance programmes were designed against the pre-amendment text now carry a documentation gap that is straightforward to identify and inexpensive to close — but only if the work begins before October 2025.</p>
+
+      <h3>Findings</h3>
+      <ol class="findings-list">
+        <li>
+          <div>
+            <div class="ft">FPIC documentation gap</div>
+            <div class="fb">28 of 34 audited concessions have informal community engagement records but no FPIC instrument compliant with the 2021 amendment.</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="ft">Annual reporting misalignment</div>
+            <div class="fb">Environmental compliance reports continue to use the pre-2021 template — missing the social-risk attachment now required for renewal.</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="ft">Independent audit absence</div>
+            <div class="fb">Third-party audits remain self-certified in 19 of 34 cases. Renewal applications without an independent audit face automatic challenge.</div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="callout">"The company must establish a Free, Prior and Informed Consent process before the Q2 2026 concession renewal. Without it, the license faces a legal challenge under Law No. 32/2009."</div>
+
+      <h3>Distribution of gaps by sector</h3>
+      <table class="table">
+        <thead>
+          <tr><th>Sector</th><th>Audited</th><th>FPIC gap</th><th>Audit gap</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Forestry</td><td class="num">18</td><td class="num">15</td><td class="num">11</td></tr>
+          <tr><td>Palm oil</td><td class="num">11</td><td class="num">9</td><td class="num">6</td></tr>
+          <tr><td>Mining (adjacent)</td><td class="num">5</td><td class="num">4</td><td class="num">2</td></tr>
+        </tbody>
+      </table>
+      <div class="caption"><strong>Table 1.</strong> Compliance gaps by sector, n=34 · Source: Madani Strategies field audit, Q1–Q3 2025.</div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sb-block">
+        <div class="sb-tag">Headline</div>
+        <div class="sb-stat">3.2M</div>
+        <div class="sb-stat-label">Hectares under review across Kalimantan, Sumatra, and Papua.</div>
+      </div>
+      <div class="sb-block">
+        <div class="sb-tag">Audit scope</div>
+        <div class="sb-stat">34</div>
+        <div class="sb-stat-label">Concession sites audited Q1–Q3 2025.</div>
+      </div>
+      <div class="sb-block">
+        <div class="sb-tag">Field method</div>
+        <p>Three-phase audit pattern: desk review of compliance documentation; on-site verification of community engagement records; cross-check against MoEF concession registry.</p>
+      </div>
+      <div class="sb-block">
+        <div class="sb-tag">Cited authorities</div>
+        <ul class="ref-list">
+          <li><span class="src">Law No. 32/2009</span>Environmental Protection and Management — Articles 36, 65, 70.</li>
+          <li><span class="src">2021 Amendment</span>FPIC reporting requirement, Schedule 2.</li>
+          <li><span class="src">MoEF (2024)</span>FOLU Net Sink Progress Report.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <div class="doc-footer">
+    <span>Madani Strategies · Confidential · MGS-2025-Q4-FRY-08</span>
+    <span class="pg">04</span>
+  </div>
+</div>
+
+<!-- ──────────────────────────────────────────────────────────
+     SHEET 3 — RECOMMENDATION PAGE (single column with stack)
+     ────────────────────────────────────────────────────────── -->
+<div class="kit-tag"><div class="rule"></div><span>Recommendation · single column</span><div class="rule"></div></div>
+<div class="sheet a4" data-screen-label="03 Recommendation page">
+  <div class="doc-header">
+    <span class="htag">Section 5 · Recommendation</span>
+    <img src="../../assets/logo-hybrid.png" alt="MaGies">
+  </div>
+  <div class="meta-bar">
+    <span><strong>Brief</strong>MGS-2025-Q4-FRY-08</span>
+    <span><strong>Section</strong>5 of 5 — Recommendation</span>
+  </div>
+  <div style="padding: 40px 56px;">
+    <h2 style="font-family: var(--font-display); font-size: 28px; font-weight: 600; color: var(--magies-navy); letter-spacing: -0.01em; margin: 0 0 8px;">Start the community mapping no later than October 2025.</h2>
+    <p style="font-family: var(--font-body); font-size: 14px; font-weight: 300; color: #444; line-height: 1.85; margin: 0 0 28px; max-width: 580px;">A 16-week remediation pathway closes all three compliance gaps before the Q2 2026 concession renewal cycle. Each step has a named owner, a defined output, and a date.</p>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div style="background: #fff; border-radius: 12px; padding: 22px 26px; box-shadow: var(--shadow-card); border-top: 3px solid var(--magies-forest); display: grid; grid-template-columns: 56px 1fr 140px; gap: 24px; align-items: center;">
+        <div style="font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--magies-forest); line-height: 1;">01</div>
+        <div>
+          <div style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: var(--magies-navy); margin-bottom: 4px;">Engage MaGies field team</div>
+          <div style="font-family: var(--font-body); font-size: 12.5px; color: var(--fg-muted); line-height: 1.55;">Three-week scoping. Maps the community footprint of the four highest-risk concessions.</div>
+        </div>
+        <div style="font-family: var(--font-ui); font-size: 10.5px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--magies-ocean); text-align: right;">By 31 Oct 2025</div>
+      </div>
+      <div style="background: #fff; border-radius: 12px; padding: 22px 26px; box-shadow: var(--shadow-card); border-top: 3px solid var(--magies-ocean); display: grid; grid-template-columns: 56px 1fr 140px; gap: 24px; align-items: center;">
+        <div style="font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--magies-ocean); line-height: 1;">02</div>
+        <div>
+          <div style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: var(--magies-navy); margin-bottom: 4px;">Run FPIC consultation</div>
+          <div style="font-family: var(--font-body); font-size: 12.5px; color: var(--fg-muted); line-height: 1.55;">Two-cycle consultation pattern; record-keeping aligned to the 2021 amendment template.</div>
+        </div>
+        <div style="font-family: var(--font-ui); font-size: 10.5px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--magies-ocean); text-align: right;">Nov–Dec 2025</div>
+      </div>
+      <div style="background: var(--magies-navy); border-radius: 12px; padding: 22px 26px; display: grid; grid-template-columns: 56px 1fr 140px; gap: 24px; align-items: center; color: #fff;">
+        <div style="font-family: var(--font-display); font-size: 32px; font-weight: 700; color: #fff; line-height: 1;">03</div>
+        <div>
+          <div style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 4px;">Submit revised renewal pack</div>
+          <div style="font-family: var(--font-body); font-size: 12.5px; color: var(--magies-ocean); line-height: 1.55;">Renewal application with independent audit attached and the social-risk template populated.</div>
+        </div>
+        <div style="font-family: var(--font-ui); font-size: 10.5px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--magies-forest); text-align: right;">By 31 Jan 2026</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 32px; padding: 18px 22px; background: var(--magies-mist); border-radius: 8px; font-family: var(--font-body); font-size: 12px; color: var(--magies-slate); line-height: 1.65;">
+      <strong style="color: var(--magies-navy);">Estimated cost · </strong>USD 86,000–112,000 depending on the number of concessions taken through the full FPIC consultation cycle. <strong style="color: var(--magies-navy);">Estimated exposure if no action · </strong>renewal challenge, fines under Article 100, and reputational loss in carbon-market submissions.
+    </div>
+  </div>
+  <div class="doc-footer">
+    <span>Madani Strategies · Confidential · MGS-2025-Q4-FRY-08</span>
+    <span class="pg">12</span>
+  </div>
+</div>
+
+</body>
+</html>

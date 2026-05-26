@@ -1,0 +1,131 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Badges & tags</title>
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#0E2A47"/>
+  <rect x="20" y="32" width="60" height="14" rx="7" fill="#1F8A5B"/>
+  <rect x="28" y="54" width="44" height="14" rx="7" fill="#E8F0E7"/>
+</svg>
+</template>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 32px 36px; gap: 22px; }
+  .eyebrow { margin-bottom: 4px; font-size: 11px; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    align-items: center;
+    column-gap: 20px;
+    row-gap: 10px;
+  }
+  .lbl {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--fg-faint);
+    letter-spacing: 0.02em;
+  }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  /* Category pills */
+  .pill {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: var(--magies-mist);
+    color: var(--magies-teal);
+    line-height: 1;
+  }
+  .pill.ocean { background: #E8F0F7; color: var(--magies-navy); }
+
+  /* Status chips */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px 5px 10px;
+    border-radius: 9999px;
+    line-height: 1;
+  }
+  .status::before {
+    content: "";
+    width: 7px; height: 7px; border-radius: 50%;
+    background: currentColor;
+  }
+  .status.ok   { background: #D1FAE5; color: #065F46; }
+  .status.warn { background: #FEF3C7; color: #92400E; }
+  .status.bad  { background: #FEE2E2; color: #991B1B; }
+
+  /* Priority badges (solid + outline) */
+  .priority {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    line-height: 1;
+  }
+  .pri-primary { background: var(--magies-forest); color: #fff; }
+  .pri-secondary { background: var(--magies-mist); color: var(--magies-teal); box-shadow: inset 0 0 0 1px #d4e5dd; }
+
+  /* Overlines */
+  .overline {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--magies-forest);
+  }
+  .overline.navy  { color: var(--magies-navy); }
+  .overline.slate { color: var(--magies-slate); }
+  .overline-row { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+</style></head>
+<body>
+  <div class="eyebrow">Badges & tags</div>
+
+  <div class="row">
+    <div class="lbl">Category pill</div>
+    <div class="chips">
+      <span class="pill">Aerial</span>
+      <span class="pill">Canopy</span>
+      <span class="pill">River systems</span>
+      <span class="pill">Peatland</span>
+    </div>
+
+    <div class="lbl">Status</div>
+    <div class="chips">
+      <span class="status ok">Approved</span>
+      <span class="status warn">Conditional</span>
+      <span class="status bad">Avoid</span>
+    </div>
+
+    <div class="lbl">Font badge</div>
+    <div class="chips">
+      <span class="pill ocean">DM Sans</span>
+      <span class="pill">Inter</span>
+    </div>
+
+    <div class="lbl">Priority</div>
+    <div class="chips">
+      <span class="priority pri-primary">Primary</span>
+      <span class="priority pri-secondary">Secondary</span>
+    </div>
+
+    <div class="lbl">Overlines</div>
+    <div class="overline-row">
+      <span class="overline">Strategic Brief · 2025</span>
+      <span class="overline navy">Section 04</span>
+      <span class="overline slate">Footer · Page 3</span>
+    </div>
+  </div>
+</body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Primary colors</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 18px 20px; gap: 10px; justify-content: flex-start; }
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .sw {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    background: var(--bg-surface);
+  }
+  .chip { height: 78px; }
+  .meta { padding: 10px 12px 12px; }
+  .name { font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var(--magies-navy); margin-bottom: 2px; }
+  .hex { font-family: var(--font-body); font-size: 10px; font-weight: 500; color: var(--fg-faint); letter-spacing: 0.06em; margin-bottom: 6px; }
+  .use { font-family: var(--font-body); font-size: 10px; color: var(--fg-muted); line-height: 1.5; }
+</style></head>
+<body>
+  <div class="eyebrow">Primary colors · extracted from logo</div>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:#072245;"></div>
+      <div class="meta"><div class="name">Deep Navy</div><div class="hex">#072245</div><div class="use">Logo wordmark · headings · dark surfaces · nav bars</div></div></div>
+    <div class="sw"><div class="chip" style="background:#488DAE;"></div>
+      <div class="meta"><div class="name">Ocean Blue</div><div class="hex">#488DAE</div><div class="use">Accents · links · subheadings · chart fills</div></div></div>
+    <div class="sw"><div class="chip" style="background:#70B49A;"></div>
+      <div class="meta"><div class="name">Forest Teal</div><div class="hex">#70B49A</div><div class="use">Highlights · tags · CTA buttons · overlines</div></div></div>
+  </div>
+</body></html>

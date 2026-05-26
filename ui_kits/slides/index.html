@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MaGies — Slide Templates</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  :root {
+    --slide-pad: 96px;
+    --slide-pad-side: 132px;
+  }
+  html, body { margin: 0; background: #0a0a0a; overflow: hidden; height: 100%; }
+  deck-stage { width: 100%; height: 100%; }
+
+  /* Slide base */
+  section {
+    width: 1920px;
+    height: 1080px;
+    background: var(--magies-off-white);
+    color: var(--magies-ink);
+    font-family: var(--font-body);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ---------- Common chrome ---------- */
+  .slide-overline {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--magies-forest);
+  }
+  .header-strip {
+    height: 144px;
+    background: var(--magies-navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--slide-pad-side);
+    flex-shrink: 0;
+  }
+  .header-strip .left .tag {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--magies-forest);
+    margin-bottom: 8px;
+  }
+  .header-strip .left .title {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+  .header-strip img.logo { height: 92px; }
+
+  .footer-strip {
+    height: 64px;
+    background: var(--magies-mist);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--slide-pad-side);
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--magies-slate);
+  }
+  .footer-strip .pg {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--magies-ocean);
+    letter-spacing: 0.04em;
+  }
+  .slide-body {
+    flex: 1;
+    padding: 72px var(--slide-pad-side);
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    overflow: hidden;
+  }
+
+  /* ============================================================
+     SLIDE 1 — COVER
+     ============================================================ */
+  .s-cover {
+    background: var(--magies-navy);
+    padding: var(--slide-pad-side);
+    justify-content: flex-end;
+  }
+  .s-cover::before {
+    content: '';
+    position: absolute;
+    right: -180px;
+    top: -260px;
+    width: 1050px;
+    height: 1050px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #70B49A 0%, #488DAE 40%, #072245 80%);
+    opacity: 0.55;
+  }
+  .s-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 75% 30%, rgba(112,180,154,0.15), transparent 55%);
+    pointer-events: none;
+  }
+  .s-cover .cover-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1300px;
+  }
+  .s-cover .overline {
+    font-family: var(--font-ui);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--magies-forest);
+    margin-bottom: 32px;
+  }
+  .s-cover h1 {
+    font-family: var(--font-display);
+    font-size: 104px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+  }
+  .s-cover .subtitle {
+    font-family: var(--font-body);
+    font-size: 28px;
+    font-weight: 300;
+    color: #7BAFC4;
+    line-height: 1.5;
+    max-width: 900px;
+  }
+  .s-cover img.logo {
+    position: absolute;
+    top: var(--slide-pad-side);
+    right: var(--slide-pad-side);
+    height: 170px;
+    z-index: 2;
+  }
+  .s-cover .cover-foot {
+    position: absolute;
+    left: var(--slide-pad-side);
+    right: var(--slide-pad-side);
+    bottom: 56px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.04em;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    padding-top: 28px;
+  }
+
+  /* ============================================================
+     SLIDE 2 — SECTION DIVIDER
+     ============================================================ */
+  .s-section {
+    background: linear-gradient(135deg, #072245 0%, #488DAE 55%, #70B49A 100%);
+    padding: var(--slide-pad-side);
+    justify-content: center;
+    color: #fff;
+  }
+  .s-section .ghost-num {
+    font-family: var(--font-display);
+    font-size: 380px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.12);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+  .s-section .section-tag {
+    font-family: var(--font-ui);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 20px;
+  }
+  .s-section h2 {
+    font-family: var(--font-display);
+    font-size: 96px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 1400px;
+  }
+  .s-section .section-rule {
+    width: 200px;
+    height: 3px;
+    background: rgba(255,255,255,0.5);
+    margin: 56px 0;
+  }
+  .s-section .section-sub {
+    font-family: var(--font-body);
+    font-size: 24px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+    max-width: 1100px;
+  }
+  .s-section img.logo {
+    position: absolute;
+    bottom: 56px;
+    right: var(--slide-pad-side);
+    height: 90px;
+    opacity: 0.85;
+  }
+
+  /* ============================================================
+     SLIDE 3 — TWO-COLUMN CONTENT
+     ============================================================ */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 80px;
+    flex: 1;
+    align-content: start;
+  }
+  .col-left h2 {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 600;
+    color: var(--magies-navy);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin-bottom: 28px;
+  }
+  .col-left .lead {
+    font-family: var(--font-body);
+    font-size: 24px;
+    font-weight: 300;
+    color: #2a2a2a;
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+  .col-left p {
+    font-family: var(--font-body);
+    font-size: 19px;
+    font-weight: 400;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .findings { display: flex; flex-direction: column; gap: 22px; }
+  .finding {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 22px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow-card);
+    border-top: 3px solid var(--magies-forest);
+  }
+  .finding .num {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--magies-forest);
+    line-height: 1;
+  }
+  .finding .h {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--magies-navy);
+    margin-bottom: 6px;
+  }
+  .finding .b {
+    font-family: var(--font-body);
+    font-size: 17px;
+    color: var(--fg-muted);
+    line-height: 1.55;
+  }
+
+  /* ============================================================
+     SLIDE 4 — DATA / KPI
+     ============================================================ */
+  .s-data .header-strip { background: var(--magies-navy); }
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    align-items: stretch;
+  }
+  .kpi-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px 36px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .kpi-card .label {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--magies-forest);
+  }
+  .kpi-card .num {
+    font-family: var(--font-display);
+    font-size: 84px;
+    font-weight: 600;
+    color: var(--magies-navy);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .kpi-card .unit {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--magies-ocean);
+    margin-left: 6px;
+  }
+  .kpi-card .sub {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--fg-muted);
+    line-height: 1.5;
+  }
+  .kpi-card.dark {
+    background: var(--magies-navy);
+    color: #fff;
+  }
+  .kpi-card.dark .num { color: #fff; }
+  .kpi-card.dark .unit { color: var(--magies-forest); }
+  .kpi-card.dark .sub { color: var(--magies-ocean); }
+  .kpi-card.teal {
+    background: var(--magies-teal);
+    color: #fff;
+  }
+  .kpi-card.teal .label { color: var(--magies-mist); }
+  .kpi-card.teal .num { color: #fff; }
+  .kpi-card.teal .unit { color: var(--magies-mist); }
+  .kpi-card.teal .sub { color: var(--magies-mist); }
+  .data-source {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--fg-faint);
+    margin-top: 8px;
+  }
+  .data-source strong { color: var(--magies-navy); }
+
+  /* ============================================================
+     SLIDE 5 — PULL QUOTE
+     ============================================================ */
+  .s-quote {
+    background: var(--magies-off-white);
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+  }
+  .s-quote .quote-wrap {
+    max-width: 1500px;
+    padding: 0 var(--slide-pad-side);
+    text-align: left;
+  }
+  .s-quote .mark {
+    font-family: var(--font-display);
+    font-size: 240px;
+    font-weight: 700;
+    color: var(--magies-forest);
+    line-height: 0.7;
+    margin-bottom: -40px;
+  }
+  .s-quote blockquote {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 500;
+    color: var(--magies-navy);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .s-quote blockquote em {
+    color: var(--magies-forest);
+    font-style: normal;
+    font-weight: 600;
+  }
+  .s-quote .attribution {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 56px;
+  }
+  .s-quote .rule {
+    width: 64px;
+    height: 2px;
+    background: var(--magies-ocean);
+  }
+  .s-quote .who {
+    font-family: var(--font-ui);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--magies-navy);
+  }
+  .s-quote .who span {
+    font-weight: 400;
+    color: var(--fg-muted);
+    margin-left: 8px;
+  }
+  .s-quote .footer-strip { width: 100%; }
+
+  /* ============================================================
+     SLIDE 6 — CLOSING / NEXT STEPS
+     ============================================================ */
+  .s-close {
+    background: var(--magies-navy);
+    color: #fff;
+    padding: var(--slide-pad-side);
+    justify-content: space-between;
+  }
+  .s-close::before {
+    content: '';
+    position: absolute;
+    left: -240px;
+    bottom: -280px;
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 60% 40%, #488DAE 0%, #072245 70%);
+    opacity: 0.4;
+  }
+  .s-close .close-head {
+    position: relative; z-index: 2;
+  }
+  .s-close .overline {
+    font-family: var(--font-ui);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--magies-forest);
+    margin-bottom: 28px;
+  }
+  .s-close h2 {
+    font-family: var(--font-display);
+    font-size: 88px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 1500px;
+  }
+  .s-close .steps {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+  }
+  .s-close .step {
+    border-top: 2px solid var(--magies-forest);
+    padding-top: 24px;
+  }
+  .s-close .step .n {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--magies-forest);
+    margin-bottom: 14px;
+  }
+  .s-close .step .h {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .s-close .step .b {
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.55;
+  }
+  .s-close .contact {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+  }
+  .s-close .contact-info {
+    font-family: var(--font-body);
+    font-size: 18px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.65;
+  }
+  .s-close .contact-info strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .s-close img.logo { height: 96px; }
+</style>
+</head>
+<body>
+
+<deck-stage>
+
+  <!-- ───────── 01 · COVER ───────── -->
+  <section class="s-cover" data-screen-label="01 Cover">
+    <img class="logo" src="../../assets/logo-hybrid.png" alt="MaGies">
+    <div class="cover-content">
+      <div class="overline">Strategic Brief · October 2025</div>
+      <h1>Corporate Nature Strategy: A Legal Framework for Indonesia</h1>
+      <div class="subtitle">Three compliance gaps in Indonesia's forestry regime — and the minimum steps to close them before the Q2 2026 concession renewal cycle.</div>
+    </div>
+    <div class="cover-foot">
+      <span>Madani Strategies · Confidential · Prepared for the Board</span>
+      <span>magies.id</span>
+    </div>
+  </section>
+
+  <!-- ───────── 02 · SECTION DIVIDER ───────── -->
+  <section class="s-section" data-screen-label="02 Section divider">
+    <div class="ghost-num">02</div>
+    <div class="section-tag">Section Two</div>
+    <h2>The three compliance gaps</h2>
+    <div class="section-rule"></div>
+    <div class="section-sub">Each gap is anchored to a specific clause in Law No. 32/2009 and traced through current MoEF enforcement patterns.</div>
+    <img class="logo" src="../../assets/logo-hybrid.png" alt="MaGies">
+  </section>
+
+  <!-- ───────── 03 · TWO-COLUMN CONTENT ───────── -->
+  <section data-screen-label="03 Content — two column">
+    <div class="header-strip">
+      <div class="left">
+        <div class="tag">Section 2 · Findings</div>
+        <div class="title">Three compliance gaps</div>
+      </div>
+      <img class="logo" src="../../assets/logo-hybrid.png" alt="MaGies">
+    </div>
+    <div class="slide-body">
+      <div class="two-col">
+        <div class="col-left">
+          <h2>The regulatory baseline has shifted.</h2>
+          <p class="lead">The 2021 amendment to Law No. 32/2009 tightened reporting obligations and made the FPIC record a required attachment — not an optional one.</p>
+          <p>Concession holders whose internal compliance programmes were designed against the pre-amendment text now carry a documentation gap that is straightforward to identify and inexpensive to close — but only if the work begins before October 2025.</p>
+          <p>The three findings on this slide map each gap to the specific clause it violates, the enforcement pattern observed in the last two MoEF cycles, and the remediation step we recommend.</p>
+        </div>
+        <div class="findings">
+          <div class="finding">
+            <div class="num">01</div>
+            <div>
+              <div class="h">FPIC documentation gap</div>
+              <div class="b">28 of 34 audited concessions have informal community engagement records but no FPIC instrument compliant with the 2021 amendment.</div>
+            </div>
+          </div>
+          <div class="finding">
+            <div class="num">02</div>
+            <div>
+              <div class="h">Annual reporting misalignment</div>
+              <div class="b">Environmental compliance reports continue to use the pre-2021 template — missing the social-risk attachment now required for renewal.</div>
+            </div>
+          </div>
+          <div class="finding">
+            <div class="num">03</div>
+            <div>
+              <div class="h">Independent audit absence</div>
+              <div class="b">Third-party audits remain self-certified in 19 of 34 cases. Renewal applications without an independent audit face automatic challenge.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-strip">
+      <span>Madani Strategies · Strategic Brief · October 2025</span>
+      <span class="pg">03 / 06</span>
+    </div>
+  </section>
+
+  <!-- ───────── 04 · DATA / KPI ───────── -->
+  <section class="s-data" data-screen-label="04 Data — KPI grid">
+    <div class="header-strip">
+      <div class="left">
+        <div class="tag">Section 3 · Scale</div>
+        <div class="title">The scope of exposure</div>
+      </div>
+      <img class="logo" src="../../assets/logo-hybrid.png" alt="MaGies">
+    </div>
+    <div class="slide-body">
+      <div class="data-grid">
+        <div class="kpi-card">
+          <div class="label">Concessions audited</div>
+          <div class="num">34<span class="unit">sites</span></div>
+          <div class="sub">Across Kalimantan, Sumatra, and Papua. Forestry and palm oil primary; mining adjacent.</div>
+        </div>
+        <div class="kpi-card dark">
+          <div class="label">Landscape under review</div>
+          <div class="num">3.2<span class="unit">M ha</span></div>
+          <div class="sub">Total area covered by the audited concession portfolio.</div>
+        </div>
+        <div class="kpi-card teal">
+          <div class="label">Gaps with action this cycle</div>
+          <div class="num">82<span class="unit">%</span></div>
+          <div class="sub">Compliance gaps closeable within 6 months at current resourcing.</div>
+        </div>
+      </div>
+      <div class="data-source"><strong>Source:</strong> Madani Strategies field audit, Q1–Q3 2025 · MoEF concession registry (October 2025).</div>
+    </div>
+    <div class="footer-strip">
+      <span>Madani Strategies · Strategic Brief · October 2025</span>
+      <span class="pg">04 / 06</span>
+    </div>
+  </section>
+
+  <!-- ───────── 05 · PULL QUOTE ───────── -->
+  <section class="s-quote" data-screen-label="05 Pull quote">
+    <div class="quote-wrap">
+      <div class="mark">"</div>
+      <blockquote>Plain language is not the absence of sophistication. It is <em>sophistication made accessible</em>.</blockquote>
+      <div class="attribution">
+        <div class="rule"></div>
+        <div class="who">MaGies Voice Pillar 03<span>· Plain / Sederhana</span></div>
+      </div>
+    </div>
+    <div class="footer-strip">
+      <span>Madani Strategies · Strategic Brief · October 2025</span>
+      <span class="pg">05 / 06</span>
+    </div>
+  </section>
+
+  <!-- ───────── 06 · CLOSING / NEXT STEPS ───────── -->
+  <section class="s-close" data-screen-label="06 Closing — next steps">
+    <div class="close-head">
+      <div class="overline">Next Steps</div>
+      <h2>Start the community mapping before October 2025.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">Step 01 · This month</div>
+        <div class="h">Engage MaGies field team</div>
+        <div class="b">Three-week scoping. Maps the community footprint of the four highest-risk concessions.</div>
+      </div>
+      <div class="step">
+        <div class="n">Step 02 · November</div>
+        <div class="h">Run FPIC consultation</div>
+        <div class="b">Two-cycle consultation pattern in each priority concession; record-keeping per the 2021 template.</div>
+      </div>
+      <div class="step">
+        <div class="n">Step 03 · January 2026</div>
+        <div class="h">Submit revised renewal pack</div>
+        <div class="b">Renewal application with independent audit attached and the social-risk template populated.</div>
+      </div>
+    </div>
+    <div class="contact">
+      <div class="contact-info">
+        <strong>Madani Strategies</strong>
+        Jakarta · name@magies.id · magies.id
+      </div>
+      <img class="logo" src="../../assets/logo-hybrid.png" alt="MaGies">
+    </div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+</body>
+</html>

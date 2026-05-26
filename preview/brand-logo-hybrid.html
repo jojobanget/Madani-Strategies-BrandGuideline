@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Logo — hybrid</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 18px 22px; background: var(--magies-page-warm); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .frame {
+    border-radius: 12px; padding: 18px; box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    height: 230px;
+  }
+  .navy { background: var(--magies-navy); }
+  .grad { background: linear-gradient(135deg, #072245 0%, #488DAE 60%, #70B49A 100%); }
+  .navy img, .grad img { height: 150px; object-fit: contain; }
+  .lbl { font-family: 'DM Sans', sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+</style></head>
+<body>
+  <div class="eyebrow">Logo — hybrid version · use on dark / gradient backgrounds</div>
+  <div class="grid">
+    <div class="frame navy"><img src="../assets/logo-hybrid.png" alt="MaGies hybrid"><div class="lbl">On navy</div></div>
+    <div class="frame grad"><img src="../assets/logo-hybrid.png" alt="MaGies hybrid"><div class="lbl">On signature gradient</div></div>
+  </div>
+</body></html>

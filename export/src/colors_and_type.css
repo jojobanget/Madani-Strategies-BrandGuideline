@@ -1,0 +1,251 @@
+/* ============================================================
+   MaGies Design System — Colors & Type Tokens
+   Madani Strategies · Connecting Growth to Community Impact
+   ============================================================
+   Type pair: DM Sans (headings, UI) + Inter (body, captions)
+   Color palette: extracted from logo
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  /* ── PRIMARY COLORS (from logo) ───────────────────────────── */
+  --magies-navy:        #072245;  /* Deep Navy — primary brand */
+  --magies-ocean:       #488DAE;  /* Ocean Blue — accents, links */
+  --magies-forest:      #70B49A;  /* Forest Teal — highlights, CTA */
+
+  /* ── SECONDARY ─────────────────────────────────────────────── */
+  --magies-teal:        #49848D;  /* Deep Teal — mid-weight accents */
+  --magies-slate:       #55656F;  /* Slate Grey — captions, borders */
+  --magies-mist:        #EEF4F2;  /* Mist White — section fills */
+
+  /* ── NEUTRALS ──────────────────────────────────────────────── */
+  --magies-ink:         #111820;  /* Ink — body text (never pure black) */
+  --magies-off-white:   #F5F7F6;  /* Off-white — page background */
+  --magies-white:       #FFFFFF;  /* White — cards, panels */
+  --magies-page-warm:   #F0F1EE;  /* Warm off-white (guideline doc bg) */
+
+  /* ── SEMANTIC ──────────────────────────────────────────────── */
+  --fg-primary:         var(--magies-ink);
+  --fg-secondary:       #2a2a2a;
+  --fg-muted:           var(--magies-slate);
+  --fg-faint:           #888;
+  --fg-on-dark:         #FFFFFF;
+  --fg-on-dark-muted:   #7BAFC4;
+
+  --bg-page:            var(--magies-off-white);
+  --bg-page-warm:       var(--magies-page-warm);
+  --bg-surface:         var(--magies-white);
+  --bg-section:         var(--magies-mist);
+  --bg-dark:            var(--magies-navy);
+
+  --accent-link:        var(--magies-ocean);
+  --accent-cta:         var(--magies-forest);
+  --accent-tag:         var(--magies-forest);
+
+  --border-soft:        #EEF4F2;
+  --border-default:     #e8ece9;
+  --border-strong:      #d4dad6;
+
+  --status-success:     #059669;
+  --status-success-bg:  #F0FDF4;
+  --status-warning:     #92400E;
+  --status-warning-bg:  #FEF3C7;
+  --status-danger:      #DC2626;
+  --status-danger-bg:   #FEF2F2;
+
+  /* ── TYPOGRAPHY FAMILIES ──────────────────────────────────── */
+  --font-display:       'DM Sans', system-ui, sans-serif;
+  --font-heading:       'DM Sans', system-ui, sans-serif;
+  --font-body:          'Inter', system-ui, sans-serif;
+  --font-ui:            'DM Sans', system-ui, sans-serif;
+  --font-mono:          ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ── TYPE SCALE (pt-equivalent for documents) ─────────────── */
+  --fs-display:         36px;   /* Cover titles, hero text */
+  --fs-h1:              26px;   /* Section titles */
+  --fs-h2:              19px;   /* Subsections */
+  --fs-h3:              14px;   /* Sub-subsections (uppercase, tracked) */
+  --fs-lead:            14px;   /* Opening paragraph */
+  --fs-body:            12px;   /* Main document text */
+  --fs-caption:         10px;   /* Tables, figures, UI labels */
+  --fs-footnote:        9.5px;  /* References, endnotes */
+  --fs-overline:        9px;    /* Section markers, tag pills */
+
+  /* ── SCREEN / SLIDE TYPE SCALE (16:9 1920×1080) ──────────── */
+  --fs-slide-display:   72px;
+  --fs-slide-h1:        56px;
+  --fs-slide-h2:        40px;
+  --fs-slide-body:      24px;
+  --fs-slide-caption:   18px;
+
+  /* ── WEIGHTS ──────────────────────────────────────────────── */
+  --fw-light:           300;
+  --fw-regular:         400;
+  --fw-medium:          500;
+  --fw-semibold:        600;  /* Primary heading weight */
+  --fw-bold:            700;  /* Overlines, data emphasis only */
+
+  /* ── LINE HEIGHTS ─────────────────────────────────────────── */
+  --lh-display:         1.1;
+  --lh-heading:         1.2;
+  --lh-body:            1.75;
+  --lh-caption:         1.5;
+
+  /* ── TRACKING ─────────────────────────────────────────────── */
+  --tr-display:         -0.02em;
+  --tr-heading:         -0.01em;
+  --tr-h3:              0.06em;
+  --tr-overline:        0.20em;
+  --tr-tag:             0.18em;
+  --tr-caption:         0.04em;
+
+  /* ── SPACING (4-pt rhythm) ────────────────────────────────── */
+  --sp-1:               4px;
+  --sp-2:               8px;
+  --sp-3:               12px;
+  --sp-4:               16px;
+  --sp-5:               20px;
+  --sp-6:               24px;
+  --sp-7:               32px;
+  --sp-8:               40px;
+  --sp-9:               48px;
+  --sp-10:              64px;
+  --sp-11:              80px;
+
+  /* ── DOCUMENT MARGINS (A4 / Letter) ───────────────────────── */
+  --doc-margin-top:     25mm;
+  --doc-margin-side:    25mm;
+  --doc-margin-bottom:  20mm;
+  --doc-column-gutter:  8mm;
+  --doc-main-col:       65%;
+  --doc-sidebar-col:    35%;
+
+  /* ── RADII ───────────────────────────────────────────────── */
+  --radius-xs:          3px;
+  --radius-sm:          5px;
+  --radius-md:          8px;
+  --radius-lg:          10px;
+  --radius-xl:          12px;
+  --radius-pill:        9999px;
+
+  /* ── ELEVATION ────────────────────────────────────────────── */
+  --shadow-card:        0 1px 6px rgba(0,0,0,0.06);
+  --shadow-card-hover:  0 4px 20px rgba(44,95,110,0.10);
+  --shadow-sheet:       0 2px 10px rgba(0,0,0,0.10);
+  --shadow-overlay:     0 12px 36px rgba(7,34,69,0.18);
+
+  /* ── BORDERS ──────────────────────────────────────────────── */
+  --border-hair:        1px solid var(--border-soft);
+  --border-rule:        1px solid #F0F1EE;
+  --accent-rule:        3px solid var(--magies-forest);
+
+  /* ── ANIMATION ────────────────────────────────────────────── */
+  --ease-out:           cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:        cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:           120ms;
+  --dur-base:           200ms;
+  --dur-slow:           400ms;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--fg-primary);
+  background: var(--bg-page);
+  font-weight: var(--fw-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================
+   SEMANTIC TYPOGRAPHY
+   ============================================================ */
+.magies-display, h1.display {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-display);
+  line-height: var(--lh-display);
+  color: var(--magies-navy);
+}
+.magies-h1, h1 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-heading);
+  line-height: var(--lh-heading);
+  color: var(--magies-navy);
+}
+.magies-h2, h2 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  color: var(--magies-navy);
+}
+.magies-h3, h3 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-h3);
+  text-transform: uppercase;
+  color: var(--magies-ocean);
+}
+.magies-lead, p.lead {
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-body);
+  color: var(--fg-secondary);
+}
+.magies-body, p {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--fg-secondary);
+}
+.magies-caption, caption, .caption {
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tr-caption);
+  color: var(--magies-slate);
+}
+.magies-footnote {
+  font-family: var(--font-body);
+  font-size: var(--fs-footnote);
+  font-weight: var(--fw-light);
+  color: var(--fg-faint);
+  line-height: 1.6;
+}
+.magies-overline {
+  font-family: var(--font-ui);
+  font-size: var(--fs-overline);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-overline);
+  text-transform: uppercase;
+  color: var(--magies-forest);
+}
+.magies-tag {
+  font-family: var(--font-ui);
+  font-size: var(--fs-overline);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-tag);
+  text-transform: uppercase;
+}
+
+/* Link */
+a {
+  color: var(--accent-link);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+a:hover { border-bottom-color: var(--accent-link); }

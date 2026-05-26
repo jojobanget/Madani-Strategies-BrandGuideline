@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Neutrals</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 18px 20px; gap: 10px; justify-content: flex-start; }
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .sw { border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-card); background: var(--bg-surface); }
+  .chip { height: 78px; }
+  .meta { padding: 10px 12px 12px; }
+  .name { font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var(--magies-navy); margin-bottom: 2px; }
+  .hex { font-family: var(--font-body); font-size: 10px; font-weight: 500; color: var(--fg-faint); letter-spacing: 0.06em; margin-bottom: 6px; }
+  .use { font-family: var(--font-body); font-size: 10px; color: var(--fg-muted); line-height: 1.5; }
+</style></head>
+<body>
+  <div class="eyebrow">Neutrals · text & surface backbones</div>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:#111820;"></div>
+      <div class="meta"><div class="name">Ink</div><div class="hex">#111820</div><div class="use">Body text on light. Never pure black.</div></div></div>
+    <div class="sw"><div class="chip" style="background:#F5F7F6; box-shadow: inset 0 0 0 1px #e8ece9;"></div>
+      <div class="meta"><div class="name">Off-White</div><div class="hex">#F5F7F6</div><div class="use">Default page & document background</div></div></div>
+    <div class="sw"><div class="chip" style="background:#FFFFFF; box-shadow: inset 0 0 0 1px #e8ece9;"></div>
+      <div class="meta"><div class="name">White</div><div class="hex">#FFFFFF</div><div class="use">Cards · content panels · sheets</div></div></div>
+  </div>
+</body></html>

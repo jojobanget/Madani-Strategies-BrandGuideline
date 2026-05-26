@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Logo — orb symbol</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 18px 22px; background: var(--magies-page-warm); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .frame {
+    border-radius: 12px; padding: 18px; box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    height: 220px;
+  }
+  .l { background: #fff; }
+  .m { background: var(--magies-mist); }
+  .d { background: var(--magies-navy); }
+  .l img, .m img, .d img { object-fit: contain; }
+  .l img { height: 140px; }
+  .m img { height: 90px; }
+  .d img { height: 50px; }
+  .lbl { font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  .l .lbl, .m .lbl { color: var(--magies-slate); }
+  .d .lbl { color: rgba(255,255,255,0.6); }
+  .scale { font-family: 'Inter', sans-serif; font-size: 9.5px; color: var(--fg-faint); }
+  .d .scale { color: rgba(255,255,255,0.5); }
+</style></head>
+<body>
+  <div class="eyebrow">Orb symbol · social avatar · favicon · watermark</div>
+  <div class="grid">
+    <div class="frame l"><img src="../assets/logo-orb.png"><div class="lbl">Hero</div><div class="scale">140px</div></div>
+    <div class="frame m"><img src="../assets/logo-orb.png"><div class="lbl">Avatar</div><div class="scale">90px</div></div>
+    <div class="frame d"><img src="../assets/logo-orb.png"><div class="lbl">Inline · favicon</div><div class="scale">32–50px</div></div>
+  </div>
+</body></html>

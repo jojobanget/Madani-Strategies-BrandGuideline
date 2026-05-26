@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Elevation</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 22px 26px; background: var(--magies-page-warm); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .item { text-align: center; }
+  .box { background: #fff; height: 72px; border-radius: 10px; margin-bottom: 8px; }
+  .b1 { box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+  .b2 { box-shadow: 0 2px 10px rgba(0,0,0,0.10); }
+  .b3 { box-shadow: 0 4px 20px rgba(44,95,110,0.10); }
+  .b4 { box-shadow: 0 12px 36px rgba(7,34,69,0.18); }
+  .lbl { font-family: 'DM Sans', sans-serif; font-size: 10.5px; font-weight: 600; color: var(--magies-navy); }
+  .val { font-family: 'Inter', sans-serif; font-size: 9px; color: var(--fg-faint); margin-top: 2px; line-height: 1.4; }
+</style></head>
+<body>
+  <div class="eyebrow">Elevation · restrained, near-flat shadows</div>
+  <div class="grid">
+    <div class="item"><div class="box b1"></div><div class="lbl">card</div><div class="val">default surface</div></div>
+    <div class="item"><div class="box b2"></div><div class="lbl">sheet</div><div class="val">document mock</div></div>
+    <div class="item"><div class="box b3"></div><div class="lbl">card-hover</div><div class="val">teal-tinted lift</div></div>
+    <div class="item"><div class="box b4"></div><div class="lbl">overlay</div><div class="val">modals, focus</div></div>
+  </div>
+</body></html>

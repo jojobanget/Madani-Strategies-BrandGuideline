@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Iconography</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 22px 26px; gap: 12px; }
+  .panel {
+    background: #fff;
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow-card);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 14px 18px;
+  }
+  .icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon img {
+    width: 32px;
+    height: 32px;
+  }
+  .lbl {
+    font-family: 'Inter', sans-serif;
+    font-size: 9.5px;
+    color: var(--fg-muted);
+    letter-spacing: 0.02em;
+  }
+  .caption {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px;
+    color: var(--fg-muted);
+    line-height: 1.6;
+  }
+  .caption strong { color: var(--magies-navy); font-weight: 600; }
+  .caption .accent { color: var(--magies-forest); font-weight: 600; }
+</style></head>
+<body>
+  <div class="eyebrow">Iconography · custom MaGies set · flowing single-stroke curves</div>
+  <div class="panel">
+    <div class="grid">
+      <div class="icon"><img src="../assets/icons/canopy.svg"><div class="lbl">canopy</div></div>
+      <div class="icon"><img src="../assets/icons/leaf.svg"><div class="lbl">leaf</div></div>
+      <div class="icon"><img src="../assets/icons/tree.svg"><div class="lbl">tree</div></div>
+      <div class="icon"><img src="../assets/icons/mangrove.svg"><div class="lbl">mangrove</div></div>
+      <div class="icon"><img src="../assets/icons/roots.svg"><div class="lbl">roots</div></div>
+      <div class="icon"><img src="../assets/icons/river.svg"><div class="lbl">river</div></div>
+      <div class="icon"><img src="../assets/icons/watershed.svg"><div class="lbl">watershed</div></div>
+      <div class="icon"><img src="../assets/icons/wave.svg"><div class="lbl">wave</div></div>
+      <div class="icon"><img src="../assets/icons/horizon.svg"><div class="lbl">horizon</div></div>
+      <div class="icon"><img src="../assets/icons/dawn.svg"><div class="lbl">dawn</div></div>
+      <div class="icon"><img src="../assets/icons/concession.svg"><div class="lbl">concession</div></div>
+      <div class="icon"><img src="../assets/icons/compass.svg"><div class="lbl">compass</div></div>
+      <div class="icon"><img src="../assets/icons/community.svg"><div class="lbl">community</div></div>
+      <div class="icon"><img src="../assets/icons/consent.svg"><div class="lbl">consent</div></div>
+      <div class="icon"><img src="../assets/icons/brief.svg"><div class="lbl">brief</div></div>
+      <div class="icon"><img src="../assets/icons/seal.svg"><div class="lbl">seal</div></div>
+    </div>
+  </div>
+  <div class="caption"><strong>Bespoke for MaGies.</strong> 24×24, 1.5px stroke, round caps & joins. Curves over corners — echoes the <span class="accent">flowing white lines</span> inside the logo's globe. <span class="accent">Forest Teal</span> dot accents mark emphasis points. Stored in <strong>assets/icons/</strong> as standalone SVGs; drop them into any HTML with <code style="font-family: ui-monospace, monospace; font-size:10px; background:#EEF4F2; padding:1px 5px; border-radius:3px;">&lt;img src="assets/icons/leaf.svg"&gt;</code>.</div>
+</body></html>

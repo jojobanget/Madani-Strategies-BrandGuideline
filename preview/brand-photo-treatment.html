@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Photo treatment</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 18px 22px; background: var(--magies-page-warm); gap: 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+  .card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-card); }
+  .pic { height: 80px; position: relative; }
+  .a { background: linear-gradient(160deg, #2d5a27 0%, #4a9a3f 45%, #c8e6c9 100%); filter: saturate(0.85) brightness(1.02); }
+  .b { background: linear-gradient(160deg, #2d5a27 0%, #4a9a3f 45%, #c8e6c9 100%); position: relative; }
+  .b::after { content: ''; position: absolute; inset: 0; background: rgba(7,34,69,0.38); }
+  .c { background: linear-gradient(160deg, #3a4a3a 0%, #6a7a60 50%, #a0a890 100%); filter: saturate(0.25); }
+  .d { background: linear-gradient(160deg, #5a3a0a 0%, #9a6a30 45%, #e0c080 100%); position: relative; }
+  .d::after { content: '✗'; position: absolute; top: 6px; right: 8px; color: #fff; font-weight: 700; font-size: 12px; background: #DC2626; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .meta { padding: 8px 10px 10px; }
+  .name { font-family: 'DM Sans', sans-serif; font-size: 10.5px; font-weight: 600; color: var(--magies-navy); margin-bottom: 2px; }
+  .when { font-family: 'Inter', sans-serif; font-size: 9.5px; color: var(--fg-faint); line-height: 1.45; margin-bottom: 4px; }
+  .tag { display: inline-block; font-size: 8px; font-weight: 600; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 20px; }
+  .ok { background: #D1FAE5; color: #065F46; }
+  .cond { background: #FEF3C7; color: #92400E; }
+  .no { background: #FEE2E2; color: #991B1B; }
+</style></head>
+<body>
+  <div class="eyebrow">Photo treatment · approved colour grades</div>
+  <div class="grid">
+    <div class="card"><div class="pic a"></div><div class="meta"><div class="name">Natural</div><div class="when">Body images · field documentation</div><span class="tag ok">Approved</span></div></div>
+    <div class="card"><div class="pic b"></div><div class="meta"><div class="name">Navy tint 35%</div><div class="when">Cover · section dividers</div><span class="tag ok">Approved</span></div></div>
+    <div class="card"><div class="pic c"></div><div class="meta"><div class="name">Desaturated</div><div class="when">Behind data · infographics</div><span class="tag ok">Approved</span></div></div>
+    <div class="card"><div class="pic d"></div><div class="meta"><div class="name">Warm tone</div><div class="when">Conflicts with palette</div><span class="tag no">Avoid</span></div></div>
+  </div>
+</body></html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Process diagram</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 24px 26px; }
+  .wrap { background: #fff; border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow-card); }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .node {
+    flex: 1; border-radius: 8px; padding: 14px 10px; text-align: center;
+    box-shadow: var(--shadow-card);
+  }
+  .n1 { background: #EEF4F2; border: 1.5px solid var(--magies-forest); }
+  .n2 { background: #E8F0F7; border: 1.5px solid var(--magies-ocean); }
+  .n3 { background: #fff; border: 1.5px solid var(--magies-navy); }
+  .num { font-family: 'DM Sans', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; }
+  .n1 .num { color: var(--magies-navy); }
+  .n2 .num { color: var(--magies-ocean); }
+  .n3 .num { color: var(--magies-navy); }
+  .lbl { font-family: 'Inter', sans-serif; font-size: 10px; margin-top: 6px; line-height: 1.35; color: var(--magies-slate); }
+  .arr { color: var(--magies-ocean); font-family: 'DM Sans', sans-serif; font-size: 18px; flex-shrink: 0; }
+  .caption { font-family: 'Inter', sans-serif; font-size: 10px; color: var(--fg-faint); margin-top: 14px; line-height: 1.55; }
+  .caption strong { color: var(--magies-navy); font-weight: 600; }
+</style></head>
+<body>
+  <div class="eyebrow">Process diagram · light → dark = early → final</div>
+  <div class="wrap">
+    <div class="row">
+      <div class="node n1"><div class="num">01</div><div class="lbl">Landscape<br>Mapping</div></div>
+      <div class="arr">→</div>
+      <div class="node n2"><div class="num">02</div><div class="lbl">Legal<br>Review</div></div>
+      <div class="arr">→</div>
+      <div class="node n3"><div class="num">03</div><div class="lbl">Strategy<br>Brief</div></div>
+    </div>
+    <div class="caption"><strong>Colour ramp:</strong> Forest Teal → Ocean Blue → Deep Navy. Max 5 steps per diagram — split into multiple diagrams if longer.</div>
+  </div>
+</body></html>

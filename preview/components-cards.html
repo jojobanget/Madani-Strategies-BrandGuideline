@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Cards</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { padding: 18px 22px; gap: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  /* Stat card */
+  .stat {
+    background: #fff; border-radius: 12px; padding: 18px 20px;
+    box-shadow: var(--shadow-card);
+  }
+  .stat .tag { font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--magies-forest); margin-bottom: 8px; }
+  .stat .num { font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 600; color: var(--magies-navy); line-height: 1; letter-spacing: -0.02em; }
+  .stat .lbl { font-family: 'Inter', sans-serif; font-size: 10.5px; color: var(--fg-muted); margin-top: 6px; line-height: 1.4; }
+  /* Dark KPI card */
+  .kpi {
+    background: var(--magies-navy); border-radius: 12px; padding: 18px 20px;
+    color: #fff;
+  }
+  .kpi .tag { font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--magies-forest); margin-bottom: 8px; }
+  .kpi .num { font-family: 'DM Sans', sans-serif; font-size: 19px; font-weight: 600; color: #fff; line-height: 1.2; }
+  .kpi .sub { font-family: 'Inter', sans-serif; font-size: 10.5px; color: var(--magies-ocean); margin-top: 6px; }
+  /* Callout card */
+  .callout {
+    background: var(--magies-mist); border-left: 3px solid var(--magies-forest);
+    border-radius: 0 8px 8px 0; padding: 12px 14px;
+  }
+  .callout p { font-family: 'Inter', sans-serif; font-size: 11px; color: #2a3a32; line-height: 1.65; font-style: italic; margin: 0; }
+  /* Topped card */
+  .topped {
+    background: #fff; border-radius: 10px; padding: 14px 16px;
+    box-shadow: var(--shadow-card); border-top: 3px solid var(--magies-forest);
+  }
+  .topped .h { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; color: var(--magies-navy); margin-bottom: 5px; }
+  .topped .d { font-family: 'Inter', sans-serif; font-size: 10.5px; color: var(--fg-muted); line-height: 1.55; }
+</style></head>
+<body>
+  <div class="eyebrow">Cards · stat · KPI · callout · topped</div>
+  <div class="grid">
+    <div class="stat">
+      <div class="tag">Engagements</div>
+      <div class="num">12</div>
+      <div class="lbl">Active corporate clients, 2025</div>
+    </div>
+    <div class="kpi">
+      <div class="tag">Impact</div>
+      <div class="num">3.2M ha</div>
+      <div class="sub">Landscapes under review</div>
+    </div>
+    <div class="callout"><p>"Plain language is not the absence of sophistication. It is sophistication made accessible."</p></div>
+    <div class="topped">
+      <div class="h">Active voice. Always.</div>
+      <div class="d">The subject performs the action. If you cannot identify who does what, rewrite the sentence.</div>
+    </div>
+  </div>
+</body></html>
